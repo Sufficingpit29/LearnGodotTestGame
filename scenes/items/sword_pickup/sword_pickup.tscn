@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c38qhd3fvr5mf"]
+
+[ext_resource type="PackedScene" uid="uid://s0xxueajeyem" path="res://scenes/items/item_pickup.tscn" id="1_35gan"]
+[ext_resource type="Script" uid="uid://c35j4fnm6ptxk" path="res://scenes/items/sword_pickup/sword_pickup.gd" id="2_28hl3"]
+[ext_resource type="Texture2D" uid="uid://cq0kelfvmy48q" path="res://assets/sprites/sword_cut.png" id="3_pmvu5"]
+[ext_resource type="AudioStream" uid="uid://b453aq6m5s81n" path="res://assets/sounds/item_pickup.mp3" id="4_y5dfr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8j0f"]
+atlas = ExtResource("3_pmvu5")
+region = Rect2(25, 0, 21, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5cp4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8j0f")
+}],
+"loop": true,
+"name": &"sword",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmvu5"]
+radius = 8.0
+
+[node name="sword_pickup" unique_id=129728036 instance=ExtResource("1_35gan")]
+script = ExtResource("2_28hl3")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=987633895]
+position = Vector2(-9.536743e-07, -1.9999998)
+scale = Vector2(0.5952381, 0.59523815)
+sprite_frames = SubResource("SpriteFrames_5cp4d")
+animation = &"sword"
+autoplay = ""
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1821962898]
+shape = SubResource("CircleShape2D_pmvu5")
+
+[node name="PickupSound" parent="." index="2" unique_id=184587297]
+stream = ExtResource("4_y5dfr")
